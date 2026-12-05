@@ -7,10 +7,12 @@
     <style>
         :root {
             --primary: #005b82;
+            --primary-dark: #003b54;
             --secondary: #008299;
             --accent-red: #b81d58;
             --accent-green: #2b8a3e;
             --accent-yellow: #e6a100;
+            --accent-orange: #d9534f;
             --bg-light: #f4f7f9;
             --text-dark: #2c3e50;
             --white: #ffffff;
@@ -22,14 +24,39 @@
             color: var(--text-dark);
             background-color: var(--bg-light);
         }
+        
+        /* HEADER CON DIAGRAMA VISUAL */
         header {
-            background: linear-gradient(135deg, var(--primary), #003b54);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: var(--white);
-            padding: 3rem 1.5rem;
-            text-align: center;
+            padding: 2.5rem 1.5rem;
         }
-        header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
-        header p { font-size: 1.1rem; opacity: 0.9; }
+        .header-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        header h1 { font-size: 2.1rem; margin-bottom: 0.5rem; line-height: 1.2; }
+        header p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 1.2rem; }
+        
+        .pill-container { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .pill {
+            padding: 0.45rem 1rem;
+            border-radius: 25px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .bg-red { background: var(--accent-red); }
+        .bg-blue { background: var(--secondary); }
+        .bg-green { background: var(--accent-green); }
+        .bg-yellow { background: var(--accent-yellow); }
+
+        /* NAV */
         nav {
             background: var(--white);
             position: sticky;
@@ -40,7 +67,7 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 0.8rem;
+            gap: 0.6rem;
         }
         nav a {
             text-decoration: none;
@@ -49,11 +76,13 @@
             padding: 0.4rem 0.9rem;
             border-radius: 20px;
             background: #eef5f8;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             transition: all 0.2s;
         }
         nav a:hover { background: var(--primary); color: var(--white); }
-        main { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
+
+        /* MAIN LAYOUT */
+        main { max-width: 1140px; margin: 2rem auto; padding: 0 1.5rem; }
         section {
             background: var(--white);
             border-radius: 12px;
@@ -69,14 +98,39 @@
             font-weight: bold;
             padding: 0.3rem 0.9rem;
             border-radius: 6px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             margin-bottom: 0.8rem;
         }
-        h2 { color: var(--primary); font-size: 1.6rem; margin-bottom: 1.2rem; }
-        h3 { color: var(--secondary); font-size: 1.25rem; margin: 1.5rem 0 0.8rem; border-bottom: 2px solid #eef5f8; padding-bottom: 0.3rem; }
+        h2 { color: var(--primary); font-size: 1.65rem; margin-bottom: 1.2rem; }
+        h3 { color: var(--secondary); font-size: 1.25rem; margin: 1.8rem 0 1rem; border-bottom: 2px solid #eef5f8; padding-bottom: 0.3rem; }
+
+        /* SPLIT LAYOUT (TEXTO + IMAGEN/DIAGRAMA) */
+        .split-box {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 1.8rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .visual-frame {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+        }
+        .visual-caption {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* GRIDS & CARDS */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
             gap: 1.2rem;
             margin-top: 1rem;
         }
@@ -85,25 +139,69 @@
             padding: 1.3rem;
             border-radius: 8px;
             border-left: 4px solid var(--secondary);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
         .card.red { border-left-color: var(--accent-red); }
         .card.green { border-left-color: var(--accent-green); }
         .card.yellow { border-left-color: var(--accent-yellow); }
-        .card h4 { margin-bottom: 0.5rem; color: var(--text-dark); }
-        ul { padding-left: 1.3rem; margin-bottom: 1rem; }
-        li { margin-bottom: 0.4rem; }
-        .pill-container { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; }
-        .pill {
-            padding: 0.5rem 1rem;
-            border-radius: 25px;
-            color: white;
-            font-weight: 600;
-            font-size: 0.9rem;
+        .card.blue { border-left-color: var(--primary); }
+        .card h4 { margin-bottom: 0.5rem; color: var(--text-dark); font-size: 1.05rem; }
+        
+        /* MINI ORGANIGRAMAS CSS */
+        .org-diagram {
+            background: var(--white);
+            border: 1px solid #dce6ec;
+            border-radius: 6px;
+            padding: 0.8rem;
+            margin-top: 0.8rem;
+            text-align: center;
         }
-        .bg-red { background: var(--accent-red); }
-        .bg-blue { background: var(--secondary); }
-        .bg-green { background: var(--accent-green); }
-        .bg-yellow { background: var(--accent-yellow); }
+        .org-node {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            font-size: 0.72rem;
+            font-weight: bold;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            margin: 2px;
+        }
+        .org-node.sec { background: var(--secondary); }
+        .org-node.green { background: var(--accent-green); }
+        .org-line { height: 12px; width: 2px; background: #94a3b8; margin: 0 auto; }
+
+        /* TARJETA CON ILUSTRACIÓN LATERAL */
+        .feature-row {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            background: var(--bg-light);
+            padding: 1.2rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 5px solid var(--primary);
+        }
+        .feature-row.red { border-left-color: var(--accent-red); }
+        .feature-row.green { border-left-color: var(--accent-green); }
+        .feature-row.yellow { border-left-color: var(--accent-yellow); }
+        .feature-icon-box {
+            flex-shrink: 0;
+            width: 85px;
+            height: 85px;
+            background: var(--white);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            padding: 0.5rem;
+        }
+
+        ul { padding-left: 1.3rem; margin-bottom: 0.5rem; }
+        li { margin-bottom: 0.35rem; font-size: 0.95rem; }
+        
         .btn {
             display: inline-block;
             background: var(--primary);
@@ -113,15 +211,38 @@
             text-decoration: none;
             font-weight: 600;
             margin-top: 0.5rem;
+            transition: background 0.2s;
         }
-        .btn:hover { opacity: 0.9; }
+        .btn:hover { background: var(--primary-dark); }
+
         .quote-box {
             background: #fdf6ec;
             border-left: 4px solid var(--accent-yellow);
-            padding: 1rem 1.3rem;
+            padding: 1.2rem 1.5rem;
             font-style: italic;
             margin: 1.2rem 0;
+            border-radius: 0 8px 8px 0;
         }
+
+        /* FLYER STYLE PARA TALLERES */
+        .flyer-box {
+            border: 2px dashed #cbd5e1;
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 1.2rem;
+            margin-top: 0.8rem;
+            text-align: center;
+        }
+        .flyer-header {
+            background: var(--primary);
+            color: white;
+            padding: 0.4rem;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-bottom: 0.6rem;
+        }
+
         footer {
             text-align: center;
             padding: 2rem;
@@ -129,22 +250,65 @@
             color: #cbd5e1;
             font-size: 0.9rem;
         }
+
+        @media (max-width: 768px) {
+            .header-container, .split-box { grid-template-columns: 1fr; }
+            .feature-row { flex-direction: column; text-align: center; }
+        }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>Seminario de Bienestar y Autosuficiencia</h1>
-    <p>Para Líderes de Estaca y Distrito — Área Misión de Barcelona (Cataluña, Aragón, Andorra e Islas Baleares)</p>
-    <div class="pill-container" style="justify-content: center; margin-top: 1.2rem;">
-        <span class="pill bg-red">Necesidades Inmediatas</span>
-        <span class="pill bg-blue">Educación y Empleo</span>
-        <span class="pill bg-green">Preparación</span>
-        <span class="pill bg-yellow">Salud Emocional</span>
+    <div class="header-container">
+        <div>
+            <h1>Seminario de Bienestar y Autosuficiencia</h1>
+            <p>Para Líderes de Estaca y Distrito — Área Misión de Barcelona</p>
+            <div class="pill-container">
+                <span class="pill bg-red">Necesidades Inmediatas</span>
+                <span class="pill bg-blue">Educación y Empleo</span>
+                <span class="pill bg-green">Preparación</span>
+                <span class="pill bg-yellow">Salud Emocional</span>
+            </div>
+        </div>
+
+        <!-- ILUSTRACIÓN SVG: DIAGRAMA CIRCULAR DE BIENESTAR (Diapositiva 1) -->
+        <div style="text-align: center;">
+            <svg viewBox="0 0 300 300" width="230" height="230" style="background: rgba(255,255,255,0.95); border-radius: 50%; padding: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.25);">
+                <!-- Arcos exteriores -->
+                <path d="M 145 20 A 130 130 0 0 0 20 145 L 45 145 A 105 105 0 0 1 145 45 Z" fill="#b81d58"/>
+                <path d="M 155 20 A 130 130 0 0 1 280 145 L 255 145 A 105 105 0 0 0 155 45 Z" fill="#008299"/>
+                <path d="M 20 155 A 130 130 0 0 0 145 280 L 145 255 A 105 105 0 0 1 45 155 Z" fill="#2b8a3e"/>
+                <path d="M 280 155 A 130 130 0 0 1 155 280 L 155 255 A 105 105 0 0 0 255 155 Z" fill="#e6a100"/>
+                
+                <!-- Anillo interior gris (Obispo, Consejo, Ayuno, Ministrar) -->
+                <circle cx="150" cy="150" r="88" fill="none" stroke="#cbd5e1" stroke-width="24" stroke-dasharray="115 23"/>
+                
+                <!-- Centro Azul con Familia -->
+                <circle cx="150" cy="150" r="65" fill="#005b82"/>
+                <!-- Icono Familia -->
+                <circle cx="135" cy="130" r="8" fill="#fff"/>
+                <path d="M123 142 h24 v25 h-6 v18 h-12 v-18 h-6 z" fill="#fff"/>
+                <circle cx="165" cy="133" r="7.5" fill="#fff"/>
+                <path d="M155 144 h20 l4 22 h-7 v19 h-10 v-19 h-7 z" fill="#fff"/>
+                
+                <!-- Etiquetas -->
+                <text x="150" y="68" font-size="11" font-weight="bold" fill="#003b54" text-anchor="middle">Obispo</text>
+                <text x="150" y="240" font-size="11" font-weight="bold" fill="#003b54" text-anchor="middle">Ley del Ayuno</text>
+                <text x="68" y="154" font-size="10" font-weight="bold" fill="#003b54" text-anchor="middle" transform="rotate(-90 68 154)">Ministrar</text>
+                <text x="232" y="154" font-size="9.5" font-weight="bold" fill="#003b54" text-anchor="middle" transform="rotate(90 232 154)">Consejo Barrio</text>
+                
+                <text x="82" y="82" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle" transform="rotate(-45 82 82)">Necesidades</text>
+                <text x="218" y="82" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle" transform="rotate(45 218 82)">Educación/Empleo</text>
+                <text x="82" y="222" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle" transform="rotate(45 82 222)">Preparación</text>
+                <text x="218" y="222" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle" transform="rotate(-45 218 222)">Salud Emocional</text>
+            </svg>
+        </div>
     </div>
 </header>
 
 <nav>
+    <a href="#territorio">Territorio Área</a>
     <a href="#sec-2">Sección 2 (3-26)</a>
     <a href="#sec-27">Sección 27 (28-33)</a>
     <a href="#sec-34">Sección 34 (35-36)</a>
@@ -155,6 +319,49 @@
 
 <main>
 
+    <!-- MAPA TERRITORIAL (Diapositiva 2) -->
+    <section id="territorio">
+        <span class="section-badge">Cobertura Geográfica (Diapositiva 2)</span>
+        <h2>Área Misión de Barcelona</h2>
+        <div class="split-box">
+            <div>
+                <p>El seminario abarca el liderazgo de estacas y distritos distribuidos en cuatro regiones clave:</p>
+                <ul style="margin-top: 0.8rem;">
+                    <li><strong>Cataluña:</strong> Barcelona, Girona, Lleida y Tarragona.</li>
+                    <li><strong>Aragón:</strong> Zaragoza, Huesca y Teruel.</li>
+                    <li><strong>Principado de Andorra.</strong></li>
+                    <li><strong>Islas Baleares:</strong> Mallorca (Palma), Menorca, Ibiza y Formentera.</li>
+                </ul>
+            </div>
+            <!-- ILUSTRACIÓN SVG DEL MAPA -->
+            <div class="visual-frame">
+                <svg viewBox="0 0 400 210" width="100%" height="180">
+                    <!-- Aragón -->
+                    <path d="M 30 40 L 115 35 L 125 145 L 45 155 L 25 100 Z" fill="#f6d58e" stroke="#d97706" stroke-width="2"/>
+                    <text x="72" y="95" font-size="13" font-weight="bold" fill="#78350f" text-anchor="middle">ARAGÓN</text>
+                    <text x="72" y="112" font-size="9" fill="#92400e" text-anchor="middle">★ Zaragoza</text>
+                    
+                    <!-- Cataluña -->
+                    <path d="M 115 35 L 235 45 L 200 135 L 125 145 Z" fill="#f49778" stroke="#c2410c" stroke-width="2"/>
+                    <text x="170" y="90" font-size="13" font-weight="bold" fill="#7c2d12" text-anchor="middle">CATALUÑA</text>
+                    <text x="180" y="108" font-size="9" fill="#7c2d12" text-anchor="middle">★ Barcelona</text>
+                    
+                    <!-- Andorra -->
+                    <path d="M 162 25 L 188 25 L 185 42 L 160 40 Z" fill="#6366f1" stroke="#312e81" stroke-width="2"/>
+                    <text x="175" y="18" font-size="10" font-weight="bold" fill="#312e81" text-anchor="middle">ANDORRA</text>
+                    
+                    <!-- Islas Baleares -->
+                    <ellipse cx="265" cy="155" rx="22" ry="12" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.5"/>
+                    <ellipse cx="315" cy="142" rx="12" ry="7" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.5"/>
+                    <ellipse cx="220" cy="175" rx="10" ry="6" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.5"/>
+                    <text x="275" y="188" font-size="12" font-weight="bold" fill="#0369a1" text-anchor="middle">ISLAS BALEARES</text>
+                    <text x="265" y="158" font-size="8" fill="#0c4a6e" text-anchor="middle">★ Palma</text>
+                </svg>
+                <div class="visual-caption">Mapa de regiones de la Misión de Barcelona</div>
+            </div>
+        </div>
+    </section>
+
     <!-- SECCIÓN 2 -->
     <section id="sec-2">
         <span class="section-badge">2 (Diapositivas 3 a 26)</span>
@@ -163,55 +370,151 @@
         <h3>Organigramas de Estaca y Barrio</h3>
         <div class="grid">
             <div class="card">
-                <h4>Esquema 1: Estructura Completa</h4>
-                <p>El Pte. de Estaca preside (puede delegar en un consejero y miembro del Sumo Consejo). El Especialista de Estaca dirige a los especialistas por área, quienes apoyan al Especialista de Barrio y sus especialistas locales.</p>
+                <div>
+                    <h4>Esquema 1: Estructura Completa</h4>
+                    <p>El Pte. de Estaca preside (puede delegar en un consejero y Sumo Consejo). El Especialista de Estaca dirige a los especialistas por área, quienes apoyan al Especialista de Barrio.</p>
+                </div>
+                <div class="org-diagram">
+                    <div class="org-node">Pcia. Estaca / Sumo Consejo</div>
+                    <div class="org-line"></div>
+                    <div class="org-node sec">Especialista de Estaca</div>
+                    <div class="org-line"></div>
+                    <div>
+                        <span class="org-node green">Esp. Área Estaca</span>
+                        <span class="org-node green">Esp. Barrio</span>
+                    </div>
+                </div>
             </div>
+
             <div class="card">
-                <h4>Esquema 2: Sin Especialista de Estaca</h4>
-                <p>El miembro del Sumo Consejo coordina directamente con los especialistas de área de estaca y los líderes locales.</p>
+                <div>
+                    <h4>Esquema 2: Sin Especialista de Estaca</h4>
+                    <p>El miembro del Sumo Consejo coordina directamente con los especialistas de área de estaca y los líderes locales de barrio.</p>
+                </div>
+                <div class="org-diagram">
+                    <div class="org-node">Miembro Sumo Consejo</div>
+                    <div class="org-line"></div>
+                    <div>
+                        <span class="org-node green">Esp. Área Estaca</span>
+                        <span class="org-node green">Líderes Barrio</span>
+                    </div>
+                </div>
             </div>
+
             <div class="card">
-                <h4>Esquema 3: Unidades Reducidas</h4>
-                <p>Se reduce la cantidad de especialistas en los barrios (ej. 3 miembros por barrio) y se asignan 3 Especialistas de Estaca (uno por unidad) organizados por comités.</p>
+                <div>
+                    <h4>Esquema 3: Unidades Reducidas</h4>
+                    <p>Se reduce la cantidad de especialistas en los barrios (ej. 3 miembros por barrio) y se asignan 3 Especialistas de Estaca (uno por unidad) organizados por comités.</p>
+                </div>
+                <div class="org-diagram">
+                    <div class="org-node">3 Esp. Estaca (1 por unidad)</div>
+                    <div class="org-line"></div>
+                    <div>
+                        <span class="org-node sec">Barrio A (3)</span>
+                        <span class="org-node sec">Barrio B (3)</span>
+                        <span class="org-node sec">Barrio C (3)</span>
+                    </div>
+                </div>
             </div>
         </div>
 
         <h3>Las 5 Asignaciones de los Especialistas</h3>
-        <p><em>Nota: Todos los especialistas deben conocer el <strong>Plan de Autosuficiencia</strong> (pasos de necesidades, ingresos/gastos y guía del obispo).</em></p>
-        <div class="grid">
-            <div class="card red">
+        <p style="margin-bottom: 1.2rem;"><em>Nota: Todos los especialistas deben conocer el <strong>Plan de Autosuficiencia</strong> (formulario de necesidades, ingresos/gastos y guía del obispo).</em></p>
+
+        <!-- 1. EMERGENCIAS -->
+        <div class="feature-row red">
+            <div class="feature-icon-box">
+                <!-- SVG Mochila 72h -->
+                <svg viewBox="0 0 64 64" width="60" height="60">
+                    <rect x="16" y="16" width="32" height="40" rx="8" fill="#b81d58"/>
+                    <path d="M24 16 V10 A8 8 0 0 1 40 10 V16" fill="none" stroke="#334155" stroke-width="4"/>
+                    <rect x="22" y="34" width="20" height="16" rx="3" fill="#fff"/>
+                    <path d="M32 38 v8 M28 42 h8" stroke="#b81d58" stroke-width="3"/>
+                </svg>
+            </div>
+            <div>
                 <h4>1. Especialistas de Emergencias</h4>
                 <ul>
                     <li>Capacitan para crear Planes de Emergencia de Estaca, Barrio y Familia.</li>
-                    <li>Enseñan sobre preparación temporal: Mochila 72 h, almacenamiento a corto/largo plazo, agua (5L/persona/día), preparación financiera y emocional.</li>
+                    <li>Enseñan sobre preparación temporal: <strong>Mochila 72 h</strong>, almacenamiento a corto y largo plazo, agua (5L/persona/día), preparación financiera y emocional.</li>
                 </ul>
             </div>
-            <div class="card blue">
+        </div>
+
+        <!-- 2. EMPLEO -->
+        <div class="feature-row blue">
+            <div class="feature-icon-box">
+                <!-- SVG Maletín Empleo -->
+                <svg viewBox="0 0 64 64" width="60" height="60">
+                    <rect x="10" y="20" width="44" height="32" rx="5" fill="#005b82"/>
+                    <path d="M24 20 V14 A4 4 0 0 1 28 10 H36 A4 4 0 0 1 40 14 V20" fill="none" stroke="#005b82" stroke-width="4"/>
+                    <rect x="28" y="32" width="8" height="6" fill="#fbbf24"/>
+                </svg>
+            </div>
+            <div>
                 <h4>2. Especialistas de Empleo</h4>
                 <ul>
-                    <li>Muestran recursos de preparación laboral y profesional.</li>
-                    <li>Promueven el grupo <em>Buscar un mejor empleo</em> y los Talleres de Búsqueda Acelerada.</li>
+                    <li>Muestran recursos de preparación laboral y profesional para lograr la autosuficiencia.</li>
+                    <li>Promueven el grupo <em>Buscar un mejor empleo</em> y los <strong>Talleres de Búsqueda Acelerada</strong>.</li>
                 </ul>
             </div>
-            <div class="card blue">
+        </div>
+
+        <!-- 3. EDUCACIÓN -->
+        <div class="feature-row blue">
+            <div class="feature-icon-box">
+                <!-- SVG Birrete Educación -->
+                <svg viewBox="0 0 64 64" width="60" height="60">
+                    <polygon points="32,12 6,24 32,36 58,24" fill="#008299"/>
+                    <path d="M16 30 V42 C16 48 48 48 48 42 V30" fill="#005b82"/>
+                    <line x1="54" y1="25" x2="54" y2="44" stroke="#e6a100" stroke-width="3"/>
+                </svg>
+            </div>
+            <div>
                 <h4>3. Especialistas de Educación</h4>
                 <ul>
                     <li>Orientan sobre cursos, talleres y preparación académica.</li>
                     <li>Recursos clave: <strong>Fondo Perpetuo para la Educación (FPE)</strong>, <strong>BYU-Pathway Worldwide</strong>, <strong>EnglishConnect (1, 2 y 3)</strong> y <strong>Becas Ezra Taft Benson</strong>.</li>
                 </ul>
             </div>
-            <div class="card yellow">
+        </div>
+
+        <!-- 4. SERVICIOS PARA LA FAMILIA -->
+        <div class="feature-row yellow">
+            <div class="feature-icon-box">
+                <!-- SVG Corazón / Resiliencia -->
+                <svg viewBox="0 0 64 64" width="60" height="60">
+                    <path d="M32 54 C32 54 10 38 10 22 A12 12 0 0 1 32 16 A12 12 0 0 1 54 22 C54 38 32 54 32 54 Z" fill="#e6a100"/>
+                    <circle cx="32" cy="27" r="6" fill="#fff"/>
+                </svg>
+            </div>
+            <div>
                 <h4>4. Especialistas de Servicios para la Familia</h4>
                 <ul>
-                    <li>Familiarizan a los líderes con recursos clínicos y de apoyo.</li>
+                    <li>Familiarizan a los líderes con recursos clínicos y de apoyo local.</li>
                     <li>Cursos: <em>Resiliencia Emocional</em>, <em>Fortalecimiento de la Familia y del Matrimonio</em>, <em>Recuperación de Adicciones</em> y apoyo para <em>Sanar del abuso sexual</em>.</li>
                 </ul>
             </div>
-            <div class="card green">
+        </div>
+
+        <!-- 5. GRUPOS DE AUTOSUFICIENCIA -->
+        <div class="feature-row green">
+            <div class="feature-icon-box">
+                <!-- SVG Grupo de Personas -->
+                <svg viewBox="0 0 64 64" width="60" height="60">
+                    <circle cx="32" cy="20" r="7" fill="#2b8a3e"/>
+                    <path d="M20 46 C20 34 44 34 44 46" fill="#2b8a3e"/>
+                    <circle cx="16" cy="25" r="5" fill="#64748b"/>
+                    <path d="M8 46 C8 37 24 37 24 46" fill="#64748b"/>
+                    <circle cx="48" cy="25" r="5" fill="#64748b"/>
+                    <path d="M40 46 C40 37 56 37 56 46" fill="#64748b"/>
+                </svg>
+            </div>
+            <div>
                 <h4>5. Especialistas de Grupos de Autosuficiencia</h4>
                 <ul>
                     <li>Promueven, supervisan y gestionan inscripciones mediante <strong>QuickReg</strong>.</li>
-                    <li>Buscan y capacitan a los Facilitadores de grupos.</li>
+                    <li>Buscan y capacitan a los Facilitadores de grupos (Finanzas Personales, Iniciar mi Negocio, Habilidades para la Vida, etc.).</li>
                 </ul>
             </div>
         </div>
@@ -239,75 +542,116 @@
         </div>
     </section>
 
+    <!-- SECCIÓN 34 -->
     <section id="sec-34">
         <span class="section-badge">34 (Diapositivas 35 y 36)</span>
         <h2>Talleres y Devocionales de Autosuficiencia</h2>
         <div class="grid">
             <div class="card blue">
-                <h4>Taller de Educación y Orientación Académica</h4>
-                <ul>
-                    <li><strong>Dirigido a:</strong> Jóvenes Adultos (JA) de las Estacas de Barcelona, Granollers, Hospitalet y Lleida (próximamente en Baleares).</li>
-                    <li><strong>Fecha y Lugar:</strong> Sábado 23 de enero de 2027 (10:00 a 17:00 h) en el Centro de Estaca de Barcelona (C/ Cantabria 31).</li>
-                    <li><strong>Objetivo:</strong> Orientación universitaria y grados profesionales, recursos de bienestar y toma de decisiones con fe.</li>
-                </ul>
+                <div>
+                    <h4>Taller de Educación y Orientación Académica</h4>
+                    <ul>
+                        <li><strong>Dirigido a:</strong> Jóvenes Adultos (JA) de Barcelona, Granollers, Hospitalet y Lleida (próximamente en Baleares).</li>
+                        <li><strong>Objetivo:</strong> Orientación universitaria y grados profesionales, recursos de bienestar y toma de decisiones con fe.</li>
+                    </ul>
+                </div>
+                <!-- REPRESENTACIÓN DEL CARTEL DEL TALLER -->
+                <div class="flyer-box">
+                    <div class="flyer-header">📅 CARTEL OFICIAL DEL EVENTO</div>
+                    <p style="font-size: 0.9rem; font-weight: bold; color: var(--primary);">Sábado 23 de enero de 2027 (10:00 a 17:00 h)</p>
+                    <p style="font-size: 0.85rem;">Centro de Estaca de Barcelona (C/ Cantabria 31)</p>
+                    <p style="font-size: 0.8rem; color: #475569; margin-top: 4px;">Incluye comida, snacks y código QR de inscripción</p>
+                </div>
             </div>
+
             <div class="card green">
-                <h4>Taller de Búsqueda Acelerada de Empleo</h4>
-                <ul>
-                    <li><strong>Trayectoria:</strong> Realizado en Lleida, Zaragoza, Terrassa, Madrid y más de 10 provincias.</li>
-                    <li><strong>Contenido:</strong> Elaboración de currículum, entrevistas de práctica, redes de contactos y presentación de solicitudes.</li>
-                    <li><strong>Beneficio extra:</strong> Emite certificado válido para solicitar el <em>Fondo Perpetuo para la Educación</em>.</li>
-                </ul>
+                <div>
+                    <h4>Taller de Búsqueda Acelerada de Empleo</h4>
+                    <ul>
+                        <li><strong>Trayectoria:</strong> Realizado en Lleida, Zaragoza, Terrassa, Madrid y más de 10 provincias.</li>
+                        <li><strong>Contenido:</strong> Currículum, entrevistas de práctica, redes de contactos y presentación de solicitudes.</li>
+                    </ul>
+                </div>
+                <!-- REPRESENTACIÓN DEL CARTEL DE EMPLEO -->
+                <div class="flyer-box">
+                    <div class="flyer-header" style="background: var(--accent-green);">💼 AGENDA DEL TALLER (10:00 - 17:00 h)</div>
+                    <p style="font-size: 0.85rem;"><strong>10:00</strong> Inicio | <strong>11:30</strong> Pausa | <strong>14:00</strong> Comida</p>
+                    <p style="font-size: 0.85rem; color: var(--accent-green); font-weight: bold; margin-top: 4px;">🎓 Emite certificado válido para solicitar el Fondo Perpetuo</p>
+                </div>
             </div>
         </div>
     </section>
 
+    <!-- SECCIÓN 37 -->
     <section id="sec-37">
         <span class="section-badge">37 (Diapositivas 38 a 42)</span>
         <h2>Web de Autosuficiencia, Mapa de Recursos y Voluntariado</h2>
         
-        <div class="card" style="margin-bottom: 1.5rem;">
-            <h4>Portal de Agendamiento para Líderes (Misión de Barcelona)</h4>
-            <p>Catálogo de capacitaciones y calendario compartido para evitar solapamientos al agendar talleres presenciales (Empleo, Educación y Devocional BYU Pathway).</p>
-            <a href="https://jlhernandezoliver.github.io/autosuficiencia/" target="_blank" class="btn">Abrir Web de Autosuficiencia</a>
-        </div>
+        <div class="split-box">
+            <div class="card" style="margin-bottom: 0;">
+                <h4>Portal de Agendamiento para Líderes</h4>
+                <p>Catálogo de capacitaciones y calendario compartido para evitar solapamientos al agendar talleres presenciales (Empleo, Educación y Devocional BYU Pathway) en la Misión de Barcelona.</p>
+                <a href="https://jlhernandezoliver.github.io/autosuficiencia/" target="_blank" class="btn">Abrir Web de Autosuficiencia ↗</a>
+            </div>
 
-        <h3>Ecosistema de Recursos por Área</h3>
-        <div class="grid">
-            <div class="card red">
-                <h4>Necesidades Inmediatas</h4>
-                <p>Ofrendas de Ayuno, Manos que Ayudan, JustServe y Respuesta ante emergencias.</p>
-            </div>
-            <div class="card green">
-                <h4>Preparación y Educación</h4>
-                <p>Plan de Preparación ante Emergencias, Habilidades para la Vida, Mi Plan (Misioneros retornados), BYU Pathway y EnglishConnect.</p>
-            </div>
-            <div class="card blue">
-                <h4>Empleo y Finanzas</h4>
-                <p>Educación para un Mejor Empleo, Fondo Perpetuo (PEF), Finanzas Personales, Encontrar un Mejor Empleo e Iniciar mi Negocio.</p>
-            </div>
-            <div class="card yellow">
-                <h4>Salud Emocional y Bienestar</h4>
-                <p>Guía de Ministrar en una Crisis, Sanar del abuso sexual, Fortalecimiento de la Familia/Matrimonio, Resiliencia Emocional y Recuperación de Adicciones.</p>
+            <!-- REPRESENTACIÓN VISUAL DE LA RUEDA DE RECURSOS (Diapositiva 40) -->
+            <div class="visual-frame">
+                <svg viewBox="0 0 320 200" width="100%" height="170">
+                    <!-- Cuadrantes -->
+                    <rect x="10" y="10" width="145" height="85" rx="8" fill="#fdf2f8" stroke="#b81d58" stroke-width="2"/>
+                    <text x="82" y="32" font-size="10" font-weight="bold" fill="#b81d58" text-anchor="middle">NECESIDADES INMEDIATAS</text>
+                    <text x="82" y="50" font-size="8.5" fill="#334155" text-anchor="middle">• Ofrendas de Ayuno</text>
+                    <text x="82" y="64" font-size="8.5" fill="#334155" text-anchor="middle">• Manos que Ayudan / JustServe</text>
+                    <text x="82" y="78" font-size="8.5" fill="#334155" text-anchor="middle">• Respuesta Emergencias</text>
+
+                    <rect x="165" y="10" width="145" height="85" rx="8" fill="#fefce8" stroke="#e6a100" stroke-width="2"/>
+                    <text x="237" y="32" font-size="10" font-weight="bold" fill="#b45309" text-anchor="middle">SALUD EMOCIONAL</text>
+                    <text x="237" y="50" font-size="8.5" fill="#334155" text-anchor="middle">• Resiliencia Emocional</text>
+                    <text x="237" y="64" font-size="8.5" fill="#334155" text-anchor="middle">• Familia y Matrimonio</text>
+                    <text x="237" y="78" font-size="8.5" fill="#334155" text-anchor="middle">• Recuperación Adicciones</text>
+
+                    <rect x="10" y="105" width="145" height="85" rx="8" fill="#f0fdf4" stroke="#2b8a3e" stroke-width="2"/>
+                    <text x="82" y="127" font-size="10" font-weight="bold" fill="#2b8a3e" text-anchor="middle">PREPARACIÓN Y EDUCACIÓN</text>
+                    <text x="82" y="145" font-size="8.5" fill="#334155" text-anchor="middle">• Habilidades para la Vida</text>
+                    <text x="82" y="159" font-size="8.5" fill="#334155" text-anchor="middle">• Mi Plan (Misioneros)</text>
+                    <text x="82" y="173" font-size="8.5" fill="#334155" text-anchor="middle">• BYU Pathway / EnglishConnect</text>
+
+                    <rect x="165" y="105" width="145" height="85" rx="8" fill="#f0f9ff" stroke="#005b82" stroke-width="2"/>
+                    <text x="237" y="127" font-size="10" font-weight="bold" fill="#005b82" text-anchor="middle">EMPLEO Y FINANZAS</text>
+                    <text x="237" y="145" font-size="8.5" fill="#334155" text-anchor="middle">• Fondo Perpetuo (PEF)</text>
+                    <text x="237" y="159" font-size="8.5" fill="#334155" text-anchor="middle">• Finanzas Personales</text>
+                    <text x="237" y="173" font-size="8.5" fill="#334155" text-anchor="middle">• Empleo / Iniciar Negocio</text>
+                </svg>
+                <div class="visual-caption">Mapa del Ecosistema de Grupos y Cursos (Diapositiva 40)</div>
             </div>
         </div>
     </section>
 
+    <!-- SECCIÓN 43 -->
     <section id="sec-43">
         <span class="section-badge">43 (Diapositiva 44)</span>
         <h2>Ocho Metas de Bienestar y Autosuficiencia 2027</h2>
-        <ol style="padding-left: 1.5rem; font-weight: 500;">
-            <li>Organizar la Autosuficiencia en la Estaca, Barrios y Ramas.</li>
-            <li>Establecer planes de emergencia familiar, de barrio y de estaca.</li>
-            <li>Mantener una relación efectiva con el Pte. del Quórum de Élderes y la Pta. de la Sociedad de Socorro.</li>
-            <li>Dar a conocer al liderazgo los recursos divididos por asignaciones.</li>
-            <li>Brindar capacitación continua a los Especialistas de Barrio / Rama.</li>
-            <li>Hacer un listado de Facilitadores estables.</li>
-            <li>Promover Talleres y Devocionales de Autosuficiencia.</li>
-            <li>Elaborar un listado de ayudas sociales y entidades colaboradoras por ciudad de cada unidad (ej. <a href="https://administracion.gob.es/" target="_blank">Administración Pública</a>, <a href="https://www.inclusion.gob.es/" target="_blank">Inclusión y Migraciones</a>, <a href="https://www.integrante.es/" target="_blank">Integrante.es</a>).</li>
-        </ol>
+        <div class="grid">
+            <div class="card">
+                <ol style="padding-left: 1.3rem; font-weight: 500;">
+                    <li>Organizar la Autosuficiencia en la Estaca, Barrios y Ramas.</li>
+                    <li>Establecer planes de emergencia familiar, de barrio y de estaca.</li>
+                    <li>Mantener una relación efectiva con el Pte. del Quórum de Élderes y la Pta. de la Sociedad de Socorro.</li>
+                    <li>Dar a conocer al liderazgo los recursos divididos por asignaciones.</li>
+                </ol>
+            </div>
+            <div class="card green">
+                <ol start="5" style="padding-left: 1.3rem; font-weight: 500;">
+                    <li>Brindar capacitación continua a los Especialistas de Barrio / Rama.</li>
+                    <li>Hacer un listado de Facilitadores estables.</li>
+                    <li>Promover Talleres y Devocionales de Autosuficiencia.</li>
+                    <li>Elaborar un listado de ayudas sociales y entidades colaboradoras por ciudad (<a href="https://administracion.gob.es/" target="_blank">Administración Pública</a>, <a href="https://www.inclusion.gob.es/" target="_blank">Inclusión y Migraciones</a>, <a href="https://www.integrante.es/" target="_blank">Integrante.es</a>).</li>
+                </ol>
+            </div>
+        </div>
     </section>
 
+    <!-- SECCIÓN 45 -->
     <section id="sec-45">
         <span class="section-badge">45 (Diapositivas 46 a 52)</span>
         <h2>Preguntas y Respuestas, Ayuda Humanitaria y Prevención del Desgaste</h2>
@@ -331,16 +675,29 @@
             </div>
         </div>
 
-        <h3>Prevención de la sensación de "Estar Quemado"</h3>
-        <p>Estado de agotamiento físico y emocional por estrés prolongado. Señales de alerta: ansiedad, desmotivación, trastornos del sueño, irritabilidad, baja productividad, tristeza, malestar físico al pensar en el llamamiento o aislamiento.</p>
-        
-        <div class="quote-box">
-            “Traten de no abrumarse con esa gran tarea. No den por hecho que pueden arreglarlo todo, traten de arreglar lo que puedan [...]. En su esfuerzo devoto por cuidar de la salud de otra persona, no destruyan la suya. En todas esas cosas, sean prudentes; no corran más aprisa de lo que sus fuerzas les permitan”. — <strong>Élder Jeffrey R. Holland</strong>
+        <h3>Prevención de la sensación de "Estar Quemado" (Diapositiva 51)</h3>
+        <div class="split-box">
+            <div>
+                <p>Estado de agotamiento físico y emocional por estrés prolongado. <strong>Señales de alerta:</strong></p>
+                <ul style="margin-top: 0.5rem;">
+                    <li>Sentirse ansioso, exhausto o desmotivado.</li>
+                    <li>Trastornos del sueño e irritabilidad.</li>
+                    <li>Baja productividad y dificultad para concentrarse.</li>
+                    <li>Malestar físico al pensar en el llamamiento o aislamiento.</li>
+                </ul>
+            </div>
+            <div class="quote-box" style="margin: 0; border-left-color: var(--accent-red); background: #fff5f7;">
+                “Traten de no abrumarse con esa gran tarea. No den por hecho que pueden arreglarlo todo, traten de arreglar lo que puedan [...]. En su esfuerzo devoto por cuidar de la salud de otra persona, no destruyan la suya. En todas esas cosas, sean prudentes; no corran más aprisa de lo que sus fuerzas les permitan”.<br><br>
+                — <strong>Élder Jeffrey R. Holland</strong>
+            </div>
         </div>
     </section>
 
+</main>
+
 <footer>
     <p>Servicios de Bienestar y Autosuficiencia — Área Europa Central | Área Misión de Barcelona</p>
+    <p style="font-size: 0.8rem; opacity: 0.75; margin-top: 0.4rem;">Unir a las familias para la eternidad • Invitar a todos a recibir el Evangelio • Cuidar de los necesitados • Vivir el Evangelio</p>
 </footer>
 
 </body>
