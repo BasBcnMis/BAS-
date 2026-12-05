@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seminario de Bienestar y Autosuficiencia - Área Misión de Barcelona</title>
+    <style>
+        :root {
+            --primary: #005b82;
+            --secondary: #008299;
+            --accent-red: #b81d58;
+            --accent-green: #2b8a3e;
+            --accent-yellow: #e6a100;
+            --bg-light: #f4f7f9;
+            --text-dark: #2c3e50;
+            --white: #ffffff;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary), #003b54);
+            color: var(--white);
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+        header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        header p { font-size: 1.1rem; opacity: 0.9; }
+        nav {
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            padding: 0.8rem 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            background: #eef5f8;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        nav a:hover { background: var(--primary); color: var(--white); }
+        main { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
+        section {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 6px solid var(--primary);
+        }
+        .section-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            font-weight: bold;
+            padding: 0.3rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+        }
+        h2 { color: var(--primary); font-size: 1.6rem; margin-bottom: 1.2rem; }
+        h3 { color: var(--secondary); font-size: 1.25rem; margin: 1.5rem 0 0.8rem; border-bottom: 2px solid #eef5f8; padding-bottom: 0.3rem; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+        .card {
+            background: var(--bg-light);
+            padding: 1.3rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+        .card.red { border-left-color: var(--accent-red); }
+        .card.green { border-left-color: var(--accent-green); }
+        .card.yellow { border-left-color: var(--accent-yellow); }
+        .card h4 { margin-bottom: 0.5rem; color: var(--text-dark); }
+        ul { padding-left: 1.3rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.4rem; }
+        .pill-container { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; }
+        .pill {
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .bg-red { background: var(--accent-red); }
+        .bg-blue { background: var(--secondary); }
+        .bg-green { background: var(--accent-green); }
+        .bg-yellow { background: var(--accent-yellow); }
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        .btn:hover { opacity: 0.9; }
+        .quote-box {
+            background: #fdf6ec;
+            border-left: 4px solid var(--accent-yellow);
+            padding: 1rem 1.3rem;
+            font-style: italic;
+            margin: 1.2rem 0;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #1e2b37;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Seminario de Bienestar y Autosuficiencia</h1>
+    <p>Para Líderes de Estaca y Distrito — Área Misión de Barcelona (Cataluña, Aragón, Andorra e Islas Baleares)</p>
+    <div class="pill-container" style="justify-content: center; margin-top: 1.2rem;">
+        <span class="pill bg-red">Necesidades Inmediatas</span>
+        <span class="pill bg-blue">Educación y Empleo</span>
+        <span class="pill bg-green">Preparación</span>
+        <span class="pill bg-yellow">Salud Emocional</span>
+    </div>
+</header>
+
+<nav>
+    <a href="#sec-2">Sección 2 (3-26)</a>
+    <a href="#sec-27">Sección 27 (28-33)</a>
+    <a href="#sec-34">Sección 34 (35-36)</a>
+    <a href="#sec-37">Sección 37 (38-42)</a>
+    <a href="#sec-43">Sección 43 (44)</a>
+    <a href="#sec-45">Sección 45 (46-52)</a>
+</nav>
+
+<main>
+
+    <!-- SECCIÓN 2 -->
+    <section id="sec-2">
+        <span class="section-badge">2 (Diapositivas 3 a 26)</span>
+        <h2>Organización de Líderes y Asignaciones de los Especialistas</h2>
+        
+        <h3>Organigramas de Estaca y Barrio</h3>
+        <div class="grid">
+            <div class="card">
+                <h4>Esquema 1: Estructura Completa</h4>
+                <p>El Pte. de Estaca preside (puede delegar en un consejero y miembro del Sumo Consejo). El Especialista de Estaca dirige a los especialistas por área, quienes apoyan al Especialista de Barrio y sus especialistas locales.</p>
+            </div>
+            <div class="card">
+                <h4>Esquema 2: Sin Especialista de Estaca</h4>
+                <p>El miembro del Sumo Consejo coordina directamente con los especialistas de área de estaca y los líderes locales.</p>
+            </div>
+            <div class="card">
+                <h4>Esquema 3: Unidades Reducidas</h4>
+                <p>Se reduce la cantidad de especialistas en los barrios (ej. 3 miembros por barrio) y se asignan 3 Especialistas de Estaca (uno por unidad) organizados por comités.</p>
+            </div>
+        </div>
+
+        <h3>Las 5 Asignaciones de los Especialistas</h3>
+        <p><em>Nota: Todos los especialistas deben conocer el <strong>Plan de Autosuficiencia</strong> (pasos de necesidades, ingresos/gastos y guía del obispo).</em></p>
+        <div class="grid">
+            <div class="card red">
+                <h4>1. Especialistas de Emergencias</h4>
+                <ul>
+                    <li>Capacitan para crear Planes de Emergencia de Estaca, Barrio y Familia.</li>
+                    <li>Enseñan sobre preparación temporal: Mochila 72 h, almacenamiento a corto/largo plazo, agua (5L/persona/día), preparación financiera y emocional.</li>
+                </ul>
+            </div>
+            <div class="card blue">
+                <h4>2. Especialistas de Empleo</h4>
+                <ul>
+                    <li>Muestran recursos de preparación laboral y profesional.</li>
+                    <li>Promueven el grupo <em>Buscar un mejor empleo</em> y los Talleres de Búsqueda Acelerada.</li>
+                </ul>
+            </div>
+            <div class="card blue">
+                <h4>3. Especialistas de Educación</h4>
+                <ul>
+                    <li>Orientan sobre cursos, talleres y preparación académica.</li>
+                    <li>Recursos clave: <strong>Fondo Perpetuo para la Educación (FPE)</strong>, <strong>BYU-Pathway Worldwide</strong>, <strong>EnglishConnect (1, 2 y 3)</strong> y <strong>Becas Ezra Taft Benson</strong>.</li>
+                </ul>
+            </div>
+            <div class="card yellow">
+                <h4>4. Especialistas de Servicios para la Familia</h4>
+                <ul>
+                    <li>Familiarizan a los líderes con recursos clínicos y de apoyo.</li>
+                    <li>Cursos: <em>Resiliencia Emocional</em>, <em>Fortalecimiento de la Familia y del Matrimonio</em>, <em>Recuperación de Adicciones</em> y apoyo para <em>Sanar del abuso sexual</em>.</li>
+                </ul>
+            </div>
+            <div class="card green">
+                <h4>5. Especialistas de Grupos de Autosuficiencia</h4>
+                <ul>
+                    <li>Promueven, supervisan y gestionan inscripciones mediante <strong>QuickReg</strong>.</li>
+                    <li>Buscan y capacitan a los Facilitadores de grupos.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 27 -->
+    <section id="sec-27">
+        <span class="section-badge">27 (Diapositivas 28 a 33)</span>
+        <h2>Plan Estratégico de Cinco Años (BAS)</h2>
+        <p><strong>Enfoque:</strong> Desarrollar un sistema moderno de bienestar y autosuficiencia, y una estrategia humanitaria alineada con las necesidades de los miembros y las prioridades de la Iglesia.</p>
+        
+        <div class="grid">
+            <div class="card yellow">
+                <h4>Prioridad 1: Liderazgo</h4>
+                <p>Aumentar la comprensión y aplicación de los principios de bienestar y autosuficiencia en toda la Iglesia, integrándolos en el "tejido" doctrinal y mejorando la eficacia de los líderes locales.</p>
+            </div>
+            <div class="card blue">
+                <h4>Prioridad 2: Miembros</h4>
+                <p>Centrar esfuerzos en miembros con mayores necesidades para reducir la dependencia de asistencia temporal, completar programas educativos, obtener empleos autosuficientes y fortalecer la salud emocional.</p>
+            </div>
+            <div class="card green">
+                <h4>Prioridad 3: No Miembros y Comunidad</h4>
+                <p>Aumentar el impacto de las prioridades humanitarias de la Iglesia y promover el servicio comunitario significativo que una a los miembros con su comunidad.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-34">
+        <span class="section-badge">34 (Diapositivas 35 y 36)</span>
+        <h2>Talleres y Devocionales de Autosuficiencia</h2>
+        <div class="grid">
+            <div class="card blue">
+                <h4>Taller de Educación y Orientación Académica</h4>
+                <ul>
+                    <li><strong>Dirigido a:</strong> Jóvenes Adultos (JA) de las Estacas de Barcelona, Granollers, Hospitalet y Lleida (próximamente en Baleares).</li>
+                    <li><strong>Fecha y Lugar:</strong> Sábado 23 de enero de 2027 (10:00 a 17:00 h) en el Centro de Estaca de Barcelona (C/ Cantabria 31).</li>
+                    <li><strong>Objetivo:</strong> Orientación universitaria y grados profesionales, recursos de bienestar y toma de decisiones con fe.</li>
+                </ul>
+            </div>
+            <div class="card green">
+                <h4>Taller de Búsqueda Acelerada de Empleo</h4>
+                <ul>
+                    <li><strong>Trayectoria:</strong> Realizado en Lleida, Zaragoza, Terrassa, Madrid y más de 10 provincias.</li>
+                    <li><strong>Contenido:</strong> Elaboración de currículum, entrevistas de práctica, redes de contactos y presentación de solicitudes.</li>
+                    <li><strong>Beneficio extra:</strong> Emite certificado válido para solicitar el <em>Fondo Perpetuo para la Educación</em>.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-37">
+        <span class="section-badge">37 (Diapositivas 38 a 42)</span>
+        <h2>Web de Autosuficiencia, Mapa de Recursos y Voluntariado</h2>
+        
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <h4>Portal de Agendamiento para Líderes (Misión de Barcelona)</h4>
+            <p>Catálogo de capacitaciones y calendario compartido para evitar solapamientos al agendar talleres presenciales (Empleo, Educación y Devocional BYU Pathway).</p>
+            <a href="https://jlhernandezoliver.github.io/autosuficiencia/" target="_blank" class="btn">Abrir Web de Autosuficiencia</a>
+        </div>
+
+        <h3>Ecosistema de Recursos por Área</h3>
+        <div class="grid">
+            <div class="card red">
+                <h4>Necesidades Inmediatas</h4>
+                <p>Ofrendas de Ayuno, Manos que Ayudan, JustServe y Respuesta ante emergencias.</p>
+            </div>
+            <div class="card green">
+                <h4>Preparación y Educación</h4>
+                <p>Plan de Preparación ante Emergencias, Habilidades para la Vida, Mi Plan (Misioneros retornados), BYU Pathway y EnglishConnect.</p>
+            </div>
+            <div class="card blue">
+                <h4>Empleo y Finanzas</h4>
+                <p>Educación para un Mejor Empleo, Fondo Perpetuo (PEF), Finanzas Personales, Encontrar un Mejor Empleo e Iniciar mi Negocio.</p>
+            </div>
+            <div class="card yellow">
+                <h4>Salud Emocional y Bienestar</h4>
+                <p>Guía de Ministrar en una Crisis, Sanar del abuso sexual, Fortalecimiento de la Familia/Matrimonio, Resiliencia Emocional y Recuperación de Adicciones.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-43">
+        <span class="section-badge">43 (Diapositiva 44)</span>
+        <h2>Ocho Metas de Bienestar y Autosuficiencia 2027</h2>
+        <ol style="padding-left: 1.5rem; font-weight: 500;">
+            <li>Organizar la Autosuficiencia en la Estaca, Barrios y Ramas.</li>
+            <li>Establecer planes de emergencia familiar, de barrio y de estaca.</li>
+            <li>Mantener una relación efectiva con el Pte. del Quórum de Élderes y la Pta. de la Sociedad de Socorro.</li>
+            <li>Dar a conocer al liderazgo los recursos divididos por asignaciones.</li>
+            <li>Brindar capacitación continua a los Especialistas de Barrio / Rama.</li>
+            <li>Hacer un listado de Facilitadores estables.</li>
+            <li>Promover Talleres y Devocionales de Autosuficiencia.</li>
+            <li>Elaborar un listado de ayudas sociales y entidades colaboradoras por ciudad de cada unidad (ej. <a href="https://administracion.gob.es/" target="_blank">Administración Pública</a>, <a href="https://www.inclusion.gob.es/" target="_blank">Inclusión y Migraciones</a>, <a href="https://www.integrante.es/" target="_blank">Integrante.es</a>).</li>
+        </ol>
+    </section>
+
+    <section id="sec-45">
+        <span class="section-badge">45 (Diapositivas 46 a 52)</span>
+        <h2>Preguntas y Respuestas, Ayuda Humanitaria y Prevención del Desgaste</h2>
+        
+        <div class="grid">
+            <div class="card">
+                <h4>Comunicación con el liderazgo</h4>
+                <p>Es básico y urgente que los Especialistas de Barrio/Rama dominen sus asignaciones para dar respuestas rápidas a los líderes locales.</p>
+            </div>
+            <div class="card">
+                <h4>Grupos de Autosuficiencia</h4>
+                <p>Evaluar por qué de 12 inscritos terminan 2 y cómo formar y retener facilitadores eficientes.</p>
+            </div>
+            <div class="card">
+                <h4>Jóvenes Adultos (JA)</h4>
+                <p>Involucrarlos activamente en los programas y coordinar propuestas conjuntas con Instituto.</p>
+            </div>
+            <div class="card">
+                <h4>Enfoque de Servicio y Ayuda Humanitaria</h4>
+                <p>Cambiar el enfoque a <em>"¿qué esperan los líderes y el Señor de nosotros?"</em>. Impulsar proyectos de estaca y el voluntariado.</p>
+            </div>
+        </div>
+
+        <h3>Prevención de la sensación de "Estar Quemado"</h3>
+        <p>Estado de agotamiento físico y emocional por estrés prolongado. Señales de alerta: ansiedad, desmotivación, trastornos del sueño, irritabilidad, baja productividad, tristeza, malestar físico al pensar en el llamamiento o aislamiento.</p>
+        
+        <div class="quote-box">
+            “Traten de no abrumarse con esa gran tarea. No den por hecho que pueden arreglarlo todo, traten de arreglar lo que puedan [...]. En su esfuerzo devoto por cuidar de la salud de otra persona, no destruyan la suya. En todas esas cosas, sean prudentes; no corran más aprisa de lo que sus fuerzas les permitan”. — <strong>Élder Jeffrey R. Holland</strong>
+        </div>
+    </section>
+
+<footer>
+    <p>Servicios de Bienestar y Autosuficiencia — Área Europa Central | Área Misión de Barcelona</p>
+</footer>
+
+</body>
+</html>
